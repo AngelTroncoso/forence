@@ -20,9 +20,10 @@
   <img src="https://img.shields.io/badge/Framework-MITRE_ATT%26CK-F43F5E?style=flat-square" alt="MITRE ATT&CK" />
   <img src="https://img.shields.io/badge/Data_Science-ML_Playbook_Included-F59E0B?style=flat-square&logo=scikitlearn&logoColor=060A10" alt="ML Playbook" />
   <img src="https://img.shields.io/badge/Runtime-Edge_API_Route-38BDF8?style=flat-square" alt="Edge API" />
+  <img src="https://img.shields.io/badge/Game_Mode-Anime_%2F_CyberQuest-EC4899?style=flat-square" alt="Game Mode / Anime" />
 </p>
 
-[Explorar Características](#-características-principales) · [Escenarios & ML](#-los-5-escenarios-2026-y-técnicas-ml-asociadas) · [Probar en Local](#-probar-en-local) · [Desplegar en Vercel](#-subir-a-github-y-desplegar-en-vercel-0mes)
+[Explorar Características](#-características-principales) · [Modo Anime (`/game`)](#-cyberquest-2026--modo-videojuego--anime-game) · [Escenarios & ML](#-los-5-escenarios-2026-y-técnicas-ml-asociadas) · [Probar en Local](#-probar-en-local) · [Desplegar en Vercel](#-subir-a-github-y-desplegar-en-vercel-0mes)
 
 </div>
 
@@ -63,6 +64,34 @@ Permite al estudiante marcar el **Paciente Cero** y el **Vector Inicial**, devol
 
 ---
 
+## 🎮 CyberQuest 2026 — Modo Videojuego / Anime (`/game`)
+
+Además del dashboard profesional DFIR, **RetroForensics 2026** incluye **CyberQuest 2026: Detectives Forenses**, una experiencia interactiva estilo anime/novela visual accesible desde el botón **🎮 Modo Anime** en la barra superior (ruta `/game`).
+
+> **Enfoque EduTech comercializable:** diseñado para **colegios (12+)**, **familias** y **equipos de empresas** que quieran enseñar ciberseguridad defensiva, pensamiento forense y detección de amenazas 2026 de forma visual, divertida y sin fricción técnica.
+
+### ✨ ¿Qué incluye?
+- **Mapa de 5 Episodios jugables:** desbloqueo progresivo, recompensas XP, sistema de vidas (corazones), rachas (*combos*), insignias y efectos de sonido sintetizados con **Web Audio API** (cero archivos externos).
+- **Cutscenes estilo Novela Visual:** diálogos interactivos con retratos anime, indicador de estado de ánimo y controles de avance / saltar intro.
+- **Misiones de Detective con pistas forenses:** cada episodio presenta una tarjeta de evidencia real y 3 decisiones para atrapar al villano **Phantom-X** usando técnicas DFIR reales.
+- **Diploma imprimible:** al completar la campaña, el jugador obtiene un certificado personalizable listo para imprimir o guardar en PDF (`window.print()`).
+
+### 🗺️ Los 5 Episodios Jugables
+1. **Episodio 1 — El Reloj Imposible:** Agente ofensivo autónomo (`AI-SPEED 2026`) y detección de cadencia sintética (`Δt`).
+2. **Episodio 2 — La Llave Fantasma:** Abuso de identidad y replay de token OAuth (`ZERO-MALWARE`).
+3. **Episodio 3 — El Robot Confundido:** Secuestro de agente IA / servidor MCP (`MCP / PROMPT-INJ`).
+4. **Episodio 4 — El Disfraz del Técnico:** Abuso de herramienta legítima RMM/LOTL (`LOTL / RMM`).
+5. **Episodio 5 — La Fuga Silenciosa:** Extorsión silenciosa *exfiltration-first* (`NO-ENCRYPT EXTORT`).
+
+### 🎨 Personajes y Arte Anime
+
+| Kira (Detective Cyber) | Phantom-X (Rival Hacker) | Escudo de Victoria |
+| :---: | :---: | :---: |
+| <img src="./public/game/hero-detective.jpg" alt="Kira — Detective Cyber" width="220" /> | <img src="./public/game/boss-phantom.jpg" alt="Phantom-X — Rival Hacker" width="220" /> | <img src="./public/game/victory-shield.jpg" alt="Escudo de Victoria CyberQuest" width="280" /> |
+| Protagonista y guía forense | Antagonista estilo shonen | Recompensa al graduarse |
+
+---
+
 ## 🧠 Los 5 Escenarios 2026 y Técnicas ML Asociadas
 
 Cada escenario integra una tarjeta desplegable (**Guía de Analítica de Datos y ML**) que orienta al analista sobre qué técnicas aplicar para rastrear el **punto inicial crítico (Paciente Cero)**:
@@ -83,23 +112,33 @@ Cada escenario integra una tarjeta desplegable (**Guía de Analítica de Datos y
 retrospectiva/
 ├── app/
 │   ├── api/scenarios/route.ts    # Edge API Route (catálogo de escenarios y reglas Sigma)
+│   ├── game/
+│   │   └── page.tsx              # Ruta del Modo Videojuego / Anime (/game)
 │   ├── globals.css
 │   ├── layout.tsx
 │   └── page.tsx                  # Dashboard interactivo single-page
 ├── components/
+│   ├── game/
+│   │   ├── CyberGameApp.tsx      # HUD, Mapa de Episodios, Novela Visual, Misiones y Diploma
+│   │   └── PitchBanner.tsx       # Propuesta EduTech (Colegios, Familias y Empresas)
 │   ├── EventTable.tsx            # Flujo de eventos preservados con Δt y hash
 │   ├── HypothesisModal.tsx       # Evaluación de Paciente Cero y Vector Inicial
 │   ├── InspectorPanel.tsx        # Detalle OCSF + Modo Educativo DFIR
 │   ├── InvestigationPanel.tsx    # Los 5 motores de búsqueda retrospectiva
 │   ├── MlPlaybookCard.tsx        # Guía desplegable de ML y estadística por ataque
 │   ├── TimelineView.tsx          # Línea de tiempo multipista + scrubber + cadencia SVG
-│   └── TopBar.tsx                # Controles de stream, .jsonl e integridad SHA-256
+│   └── TopBar.tsx                # Controles de stream, .jsonl, integridad SHA-256 y enlace /game
 ├── lib/
 │   ├── crypto.ts                 # Cadena SHA-256 (Web Crypto API) y export/import .jsonl
 │   ├── forensics.ts              # Lógica de los 5 motores forenses y evaluación
+│   ├── game-data.ts              # Personajes, 5 episodios, diálogos y pilares EduTech
 │   ├── scenarios.ts              # 5 escenarios deterministas + Playbooks ML
 │   └── types.ts                  # Esquema OCSF simplificado y tipos TypeScript
 ├── public/
+│   ├── game/
+│   │   ├── boss-phantom.jpg      # Retrato anime de Phantom-X
+│   │   ├── hero-detective.jpg    # Retrato anime de Kira
+│   │   └── victory-shield.jpg    # Banner anime de victoria / diploma
 │   └── retroforensics-banner.jpg # Banner futurista del repositorio
 ├── next.config.mjs
 ├── package.json

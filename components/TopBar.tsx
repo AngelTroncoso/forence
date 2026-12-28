@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
+import Link from 'next/link';
 import {
   Play,
   Pause,
@@ -209,6 +210,16 @@ export function TopBar({
             <Target className="h-3.5 w-3.5" />
             <span>¡Adivina el inicio!</span>
           </button>
+
+          {/* Anime / Game Mode Link */}
+          <Link
+            href="/game"
+            className="flex items-center gap-1.5 rounded-md border border-fuchsia-400/60 bg-gradient-to-r from-fuchsia-600 via-violet-600 to-cyan-500 px-3 py-1.5 text-xs font-bold text-white shadow-[0_0_16px_rgba(217,70,239,0.35)] transition hover:scale-[1.03] hover:brightness-110 active:scale-[0.98]"
+            title="Ir al modo videojuego / anime CyberQuest 2026"
+          >
+            <span aria-hidden="true">🎮</span>
+            <span>Modo Anime</span>
+          </Link>
         </div>
       </div>
     </header>
