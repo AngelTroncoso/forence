@@ -172,18 +172,18 @@ export function InspectorPanel({
         </div>
 
         {/* Educational Mode */}
-        <div className="rounded-md border border-cyan-500/25 bg-cyan-950/20 p-2.5 space-y-2">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-cyan-300">
-            <GraduationCap className="h-4 w-4" />
-            <span>Modo Educativo DFIR</span>
+        <div className="rounded-xl border border-cyan-500/35 bg-gradient-to-b from-cyan-950/35 to-soc-bg p-3 space-y-2">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold text-cyan-200">
+            <GraduationCap className="h-4 w-4 text-amber-300" />
+            <span>¿Qué pasó aquí? (Explicación fácil)</span>
           </div>
-          <p className="text-[11px] leading-relaxed text-soc-text/90">
+          <p className="text-[11px] leading-relaxed text-soc-text/95">
             {event.education}
           </p>
-          <div className="flex items-start gap-1.5 rounded border border-emerald-500/20 bg-emerald-950/20 p-2 text-[10px] text-emerald-200">
-            <Shield className="h-3.5 w-3.5 shrink-0 mt-0.5 text-emerald-400" />
+          <div className="flex items-start gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-950/25 p-2 text-[10px] text-emerald-100">
+            <Shield className="h-3.5 w-3.5 shrink-0 mt-0.5 text-emerald-300" />
             <span>
-              <strong>Recomendación defensiva:</strong> {event.defense_tip}
+              <strong className="text-emerald-300">Tip para defenderse:</strong> {event.defense_tip}
             </span>
           </div>
         </div>

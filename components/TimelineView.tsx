@@ -31,27 +31,35 @@ interface TimelineViewProps {
 
 const TRACK_META: Record<
   TelemetryTrack,
-  { icon: React.ReactNode; accent: string; badge: string }
+  { icon: React.ReactNode; emoji: string; friendly: string; accent: string; badge: string }
 > = {
   Identidad: {
     icon: <UserCheck className="h-3.5 w-3.5" />,
+    emoji: '🔑',
+    friendly: 'Llaves y accesos',
     accent: 'text-sky-300',
-    badge: 'bg-sky-500/10 border-sky-500/30',
+    badge: 'bg-sky-500/15 border-sky-400/40',
   },
   'Procesos / RMM': {
     icon: <Terminal className="h-3.5 w-3.5" />,
+    emoji: '💻',
+    friendly: 'Programas en el PC',
     accent: 'text-amber-300',
-    badge: 'bg-amber-500/10 border-amber-500/30',
+    badge: 'bg-amber-500/15 border-amber-400/40',
   },
   'Agentes IA / MCP': {
     icon: <Bot className="h-3.5 w-3.5" />,
+    emoji: '🤖',
+    friendly: 'Ayudantes IA',
     accent: 'text-violet-300',
-    badge: 'bg-violet-500/10 border-violet-500/30',
+    badge: 'bg-violet-500/15 border-violet-400/40',
   },
   'Red / Exfiltración': {
     icon: <Network className="h-3.5 w-3.5" />,
+    emoji: '🌐',
+    friendly: 'Internet y salida',
     accent: 'text-cyan-300',
-    badge: 'bg-cyan-500/10 border-cyan-500/30',
+    badge: 'bg-cyan-500/15 border-cyan-400/40',
   },
 };
 
@@ -137,8 +145,8 @@ export function TimelineView({
       <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Clock className="h-4 w-4 text-cyan-400" />
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-soc-text">
-            Línea de Tiempo Multipista (Time-Travel)
+          <h2 className="text-xs font-bold uppercase tracking-wider text-soc-text">
+            Línea de Tiempo Mágica (Rebobina y descubre qué pasó)
           </h2>
           {events.length > 0 && (
             <span className="rounded bg-soc-bg px-1.5 py-0.5 font-mono text-[10px] text-soc-muted border border-soc-border">
@@ -179,13 +187,18 @@ export function TimelineView({
               className="relative flex h-12 items-center border-b border-soc-border/70 last:border-b-0"
             >
               {/* Left Track Label */}
-              <div className="z-10 flex h-full w-40 shrink-0 items-center gap-2 border-r border-soc-border bg-soc-panelAlt/90 px-2.5">
-                <span className={`flex h-6 w-6 items-center justify-center rounded border ${meta.badge} ${meta.accent}`}>
-                  {meta.icon}
+              <div className="z-10 flex h-full w-44 shrink-0 items-center gap-2 border-r border-soc-border bg-soc-panelAlt/95 px-2.5">
+                <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border text-sm ${meta.badge} ${meta.accent}`}>
+                  {meta.emoji}
                 </span>
-                <span className="truncate text-[11px] font-medium text-soc-text">
-                  {track}
-                </span>
+                <div className="min-w-0 leading-tight">
+                  <div className="truncate text-[11px] font-semibold text-soc-text">
+                    {track}
+                  </div>
+                  <div className="truncate text-[9px] text-soc-muted">
+                    {meta.friendly}
+                  </div>
+                </div>
               </div>
 
               {/* Lane Canvas */}
@@ -247,8 +260,8 @@ export function TimelineView({
                       }`}
                     >
                       <span
-                        className={`flex items-center justify-center rounded-full border transition-transform group-hover:scale-125 ${
-                          isSelected ? 'h-4.5 w-4.5 ring-2 ring-white scale-125' : ev.is_detection_alert ? 'h-4 w-4 animate-pulse' : 'h-3 w-3'
+                        className={`flex items-center justify-center rounded-full border-2 transition-transform group-hover:scale-125 ${
+                          isSelected ? 'h-5 w-5 ring-2 ring-white scale-125' : ev.is_detection_alert ? 'h-5 w-5 animate-pulse' : 'h-3.5 w-3.5'
                         } ${severityColor(ev.severity)} ${ev.tampered ? 'ring-2 ring-red-500 ring-offset-1 ring-offset-soc-bg' : ''}`}
                       >
                         {ev.is_detection_alert && !isSelected && (

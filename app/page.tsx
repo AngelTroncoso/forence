@@ -9,6 +9,7 @@ import { InspectorPanel } from '@/components/InspectorPanel';
 import { HypothesisModal } from '@/components/HypothesisModal';
 import { EventTable } from '@/components/EventTable';
 import { MlPlaybookCard } from '@/components/MlPlaybookCard';
+import { AttackStoryMap } from '@/components/AttackStoryMap';
 import { SCENARIOS, generateScenarioEvents } from '@/lib/scenarios';
 import { eventsToJsonl, parseJsonlToEvents, verifyEventChain } from '@/lib/crypto';
 import {
@@ -376,23 +377,32 @@ export default function RetroForensicsDashboard() {
       {/* Main Content */}
       <main className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-3 p-3 lg:p-4">
         {/* Scenario Context Banner */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-soc-border bg-soc-panel/80 px-3.5 py-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-soc-border bg-soc-panel/90 px-4 py-2.5">
           <div className="flex items-start gap-2.5 max-w-4xl">
             <Info className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-bold text-soc-text">{scenario.title}</span>
-                <span className="rounded border border-cyan-500/30 bg-cyan-500/10 px-1.5 py-0.5 font-mono text-[10px] text-cyan-300">
-                  Dificultad: {scenario.difficulty}
+                <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-mono text-[10px] text-cyan-300">
+                  Nivel: {scenario.difficulty}
                 </span>
               </div>
               <p className="mt-0.5 text-[11px] text-soc-muted">{scenario.description}</p>
             </div>
           </div>
-          <div className="rounded border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[10px] text-amber-200 max-w-xs">
-            <strong>Pista:</strong> {scenario.alertHint}
+          <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 px-3 py-1.5 text-[10px] text-amber-200 max-w-xs">
+            <strong>💡 Pista:</strong> {scenario.alertHint}
           </div>
         </div>
+
+        {/* Kid-friendly Visual Attack Storyboard (12+) */}
+        <AttackStoryMap
+          scenario={scenario}
+          allEvents={allEvents}
+          capturedCount={capturedCount}
+          selectedEventId={selectedEventId}
+          onJumpToEvent={handleSelectEvent}
+        />
 
         {/* Data Analytics & ML Playbook for active scenario */}
         <MlPlaybookCard scenario={scenario} />

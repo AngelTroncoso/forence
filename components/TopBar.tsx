@@ -193,7 +193,7 @@ export function TopBar({
             ) : (
               <ShieldAlert className="h-3.5 w-3.5" />
             )}
-            <span className="hidden lg:inline">{isIntact ? 'SHA-256 ÍNTEGRO' : 'EVIDENCIA ALTERADA'}</span>
+            <span className="hidden lg:inline">{isIntact ? 'CANDADO SHA-256 OK' : '¡PISTA ALTERADA!'}</span>
           </button>
 
           {/* Hypothesis CTA */}
@@ -207,7 +207,7 @@ export function TopBar({
             }`}
           >
             <Target className="h-3.5 w-3.5" />
-            <span>Evaluar Hipótesis</span>
+            <span>¡Adivina el inicio!</span>
           </button>
         </div>
       </div>

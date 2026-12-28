@@ -54,6 +54,16 @@ export interface MlTechniqueSpec {
   library: string;
 }
 
+export interface StoryStep {
+  step: number;
+  emoji: string;
+  title: string;
+  caption: string;
+  vulnerability: string;
+  eventIndex: number; // 0-based index into scenario raw templates
+  color: 'sky' | 'amber' | 'violet' | 'rose' | 'emerald' | 'cyan';
+}
+
 export interface ScenarioDefinition {
   id: ScenarioId;
   shortName: string;
@@ -61,6 +71,11 @@ export interface ScenarioDefinition {
   subtitle: string;
   yearTag: string;
   description: string;
+  kidEmoji: string;
+  kidAnalogy: string;
+  kidHowItBreaks: string;
+  kidDefense: string;
+  storySteps: StoryStep[];
   initialVector: string;
   vectorOptions: string[];
   recommendedIocs: { label: string; value: string; note: string }[];

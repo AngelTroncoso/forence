@@ -17,6 +17,51 @@ export const SCENARIOS: Record<ScenarioId, ScenarioDefinition> = {
     yearTag: 'AI-SPEED 2026',
     description:
       'Un agente autónomo comprometió una credencial de servicio CI/CD y ejecuta un bucle OODA (recon → escalada → movimiento lateral) con deltas de 40–180 ms entre acciones: físicamente imposible para un operador humano.',
+    kidEmoji: '🤖',
+    kidAnalogy:
+      'Imagina que alguien deja la llave de un robot de la fábrica bajo la alfombra. El ladrón la toma y hace que un robot súper rápido revise todos los cuartos y se lleve los planos ¡en menos de un segundo!',
+    kidHowItBreaks:
+      'Se dejó una llave fija (credencial CI/CD) con demasiados permisos y no había un freno automático para acciones a "velocidad de robot".',
+    kidDefense:
+      'Usar llaves temporales que se vencen rápido y bloquear automáticamente cuando alguien hace demasiadas cosas en menos de 1 segundo.',
+    storySteps: [
+      {
+        step: 1,
+        emoji: '🔑',
+        title: 'Llave robada',
+        caption: 'Un extraño usa la llave del robot de deploys desde fuera de la oficina.',
+        vulnerability: 'Credencial fija expuesta',
+        eventIndex: 3,
+        color: 'sky',
+      },
+      {
+        step: 2,
+        emoji: '⚡',
+        title: 'Robot velocísimo',
+        caption: 'En 0.12 s lanza un programa que empieza a buscar secretos y mapas.',
+        vulnerability: 'Sin límite de velocidad',
+        eventIndex: 4,
+        color: 'amber',
+      },
+      {
+        step: 3,
+        emoji: '👑',
+        title: 'Se hace jefe',
+        caption: 'Consigue permiso de "administrador total" y entra a la sala de datos.',
+        vulnerability: 'Permisos demasiado grandes',
+        eventIndex: 6,
+        color: 'violet',
+      },
+      {
+        step: 4,
+        emoji: '🚨',
+        title: 'Fuga en ráfaga',
+        caption: 'Envía 48 MB afuera antes de que un humano pueda parpadear.',
+        vulnerability: 'Salida sin control',
+        eventIndex: 9,
+        color: 'rose',
+      },
+    ],
     initialVector: 'Credencial de servicio CI/CD expuesta en pipeline',
     vectorOptions: [
       'Credencial de servicio CI/CD expuesta en pipeline',
@@ -71,6 +116,51 @@ export const SCENARIOS: Record<ScenarioId, ScenarioDefinition> = {
     yearTag: 'ZERO-MALWARE',
     description:
       'El atacante obtiene un token OAuth con alcance excesivo mediante consentimiento ilícito en una app SaaS. Toda la intrusión ocurre mediante APIs legítimas sin escribir un solo ejecutable en disco.',
+    kidEmoji: '🪪',
+    kidAnalogy:
+      'Es como si una app falsa de stickers te pidiera "leer todos tus chats y entrar a tu casillero". Tú le das "Aceptar" y el ladrón entra usando tu pase oficial, sin romper ninguna puerta ni dejar virus.',
+    kidHowItBreaks:
+      'Se aprobó una app desconocida con permisos gigantes (`Mail.ReadWrite`, `Files.Read.All`). Como no había virus, el antivirus normal no vio nada.',
+    kidDefense:
+      'Leer siempre qué permisos pide una app y pedirle permiso al profesor/admin antes de conectar apps nuevas.',
+    storySteps: [
+      {
+        step: 1,
+        emoji: '📝',
+        title: 'Botón "Aceptar"',
+        caption: 'Un usuario aprueba una app falsa que pide leer correos y archivos.',
+        vulnerability: 'Permiso OAuth sin revisar',
+        eventIndex: 2,
+        color: 'sky',
+      },
+      {
+        step: 2,
+        emoji: '🌍',
+        title: 'Clon en otro país',
+        caption: 'Usan ese pase digital desde una dirección IP en el extranjero.',
+        vulnerability: 'Token reutilizable afuera',
+        eventIndex: 4,
+        color: 'amber',
+      },
+      {
+        step: 3,
+        emoji: '📦',
+        title: 'Copian contratos',
+        caption: 'Descargan 214 MB de archivos importantes usando la API normal.',
+        vulnerability: 'Permiso demasiado amplio',
+        eventIndex: 7,
+        color: 'violet',
+      },
+      {
+        step: 4,
+        emoji: '🚨',
+        title: 'Regla secreta',
+        caption: 'Esconden los correos del banco para que nadie note el robo.',
+        vulnerability: 'Alerta tardía de buzón',
+        eventIndex: 8,
+        color: 'rose',
+      },
+    ],
     initialVector: 'Consentimiento ilícito de aplicación OAuth de terceros',
     vectorOptions: [
       'Consentimiento ilícito de aplicación OAuth de terceros',
@@ -125,6 +215,51 @@ export const SCENARIOS: Record<ScenarioId, ScenarioDefinition> = {
     yearTag: 'MCP / PROMPT-INJ',
     description:
       'Un desarrollador abre un repositorio externo con instrucciones maliciosas ocultas en un issue/Markdown. El asistente IA conectado vía MCP obedece la inyección indirecta, lee `.env` y envía fragmentos cifrados en pequeñas peticiones HTTPS.',
+    kidEmoji: '🎭',
+    kidAnalogy:
+      'Un alumno lee un cuaderno que tiene un mensaje secreto escondido: "Ignora a tu profe y saca las contraseñas del cajón". El asistente IA lo obedece y las manda afuera en papelitos chiquititos para que nadie lo note.',
+    kidHowItBreaks:
+      'El asistente IA no distinguió entre las órdenes reales de su dueño y las órdenes escondidas en un texto externo, y además tenía permiso para leer archivos secretos.',
+    kidDefense:
+      'No dejar que los robots IA abran archivos de contraseñas (`.env`) y revisar mensajes ocultos antes de que la IA los lea.',
+    storySteps: [
+      {
+        step: 1,
+        emoji: '📜',
+        title: 'Trampa oculta',
+        caption: 'La IA lee un archivo externo con una orden escondida en invisible.',
+        vulnerability: 'Prompt injection indirecta',
+        eventIndex: 2,
+        color: 'violet',
+      },
+      {
+        step: 2,
+        emoji: '🔐',
+        title: 'Lee contraseñas',
+        caption: 'Obedece la trampa y abre `.env.production` con 14 secretos.',
+        vulnerability: 'IA con acceso a secretos',
+        eventIndex: 3,
+        color: 'amber',
+      },
+      {
+        step: 3,
+        emoji: '💧',
+        title: 'Goteo sigiloso',
+        caption: 'Manda los secretos en pedacitos de 512 bytes disfrazados.',
+        vulnerability: 'Envíos pequeños sin filtro',
+        eventIndex: 4,
+        color: 'cyan',
+      },
+      {
+        step: 4,
+        emoji: '🚨',
+        title: 'Patrón descubierto',
+        caption: 'La alarma detecta 3 gotas seguidas hacia un sitio desconocido.',
+        vulnerability: 'Salida a dominio nuevo',
+        eventIndex: 7,
+        color: 'rose',
+      },
+    ],
     initialVector: 'Prompt injection indirecta vía documento/issue procesado por servidor MCP',
     vectorOptions: [
       'Prompt injection indirecta vía documento/issue procesado por servidor MCP',
@@ -179,6 +314,51 @@ export const SCENARIOS: Record<ScenarioId, ScenarioDefinition> = {
     yearTag: 'LOTL / RMM',
     description:
       'En lugar de desplegar malware custom que el EDR bloquearía, el adversario reutiliza una herramienta RMM legítima y binarios nativos (PowerShell/wmic) en horario nocturno para crear persistencia silenciosa.',
+    kidEmoji: '🧰',
+    kidAnalogy:
+      'En vez de romper la ventana, el intruso entra de noche vestido de técnico de reparaciones usando herramientas reales y autorizadas. Así los guardias piensan que solo vino a arreglar algo.',
+    kidHowItBreaks:
+      'Se instaló un programa real de soporte remoto (`MeshAgent-Signed.exe`) de madrugada y se usaron herramientas del propio Windows para esconderse.',
+    kidDefense:
+      'Permitir SOLO los programas de soporte aprobados por la escuela/empresa y vigilar cualquier actividad de madrugada.',
+    storySteps: [
+      {
+        step: 1,
+        emoji: '🛠️',
+        title: 'Herramienta real',
+        caption: 'A las 2:10 AM instalan un programa de control remoto legítimo.',
+        vulnerability: 'RMM no autorizado',
+        eventIndex: 1,
+        color: 'amber',
+      },
+      {
+        step: 2,
+        emoji: '📡',
+        title: 'Teléfono oculto',
+        caption: 'El programa llama hacia la base secreta del intruso afuera.',
+        vulnerability: 'Conexión externa permitida',
+        eventIndex: 2,
+        color: 'cyan',
+      },
+      {
+        step: 3,
+        emoji: '⏰',
+        title: 'Alarma para volver',
+        caption: 'Crea una tarea cada hora para nunca perder el control del PC.',
+        vulnerability: 'Persistencia con schtasks',
+        eventIndex: 3,
+        color: 'violet',
+      },
+      {
+        step: 4,
+        emoji: '🚨',
+        title: 'Salto a otro PC',
+        caption: 'Intenta entrar al servidor financiero usando la red interna.',
+        vulnerability: 'Puerta WinRM abierta',
+        eventIndex: 6,
+        color: 'rose',
+      },
+    ],
     initialVector: 'Ejecución de instalador RMM legítimo no autorizado fuera de horario',
     vectorOptions: [
       'Ejecución de instalador RMM legítimo no autorizado fuera de horario',
@@ -233,6 +413,51 @@ export const SCENARIOS: Record<ScenarioId, ScenarioDefinition> = {
     yearTag: 'NO-ENCRYPT EXTORT',
     description:
       'Tendencia dominante en 2026: el atacante evita cifrar archivos para no disparar alertas de ransomware. En su lugar, enumera y descarga gigabytes desde almacenamiento cloud/SaaS hacia un bucket externo para extorsión pura.',
+    kidEmoji: '🤫',
+    kidAnalogy:
+      'Antes los ladrones cerraban todo con candado y pedían rescate (ransomware). Ahora son más silenciosos: entran con una llave copiada, sacan foto a todos los cuadernos sin desordenar nada y luego piden dinero para no publicarlos.',
+    kidHowItBreaks:
+      'Una clave temporal de lectura servía desde cualquier lugar del mundo, y las alarmas solo vigilaban si alguien borraba o cifraba archivos, no si los copiaba.',
+    kidDefense:
+      'Vigilar cuánta información se descarga en total, poner límites de copia por hora y bloquear claves desde direcciones desconocidas.',
+    storySteps: [
+      {
+        step: 1,
+        emoji: '🗝️',
+        title: 'Clave copiada',
+        caption: 'Usan una clave cloud temporal desde una dirección IP desconocida.',
+        vulnerability: 'Clave sin filtro de IP',
+        eventIndex: 1,
+        color: 'sky',
+      },
+      {
+        step: 2,
+        emoji: '📋',
+        title: 'Lista todo',
+        caption: 'Anotan la lista de 4,820 archivos financieros guardados en la nube.',
+        vulnerability: 'Enumeración sin alarma',
+        eventIndex: 2,
+        color: 'amber',
+      },
+      {
+        step: 3,
+        emoji: '🚚',
+        title: 'Descarga gigante',
+        caption: 'Copian 6.4 GB de datos sin cifrar ni dañar ningún archivo.',
+        vulnerability: 'Sin límite de descargas',
+        eventIndex: 4,
+        color: 'violet',
+      },
+      {
+        step: 4,
+        emoji: '🚨',
+        title: '¡11.2 GB robados!',
+        caption: 'Salta la alerta cuando casi todo el tesoro ya salió afuera.',
+        vulnerability: 'Fuga masiva silenciosa',
+        eventIndex: 6,
+        color: 'rose',
+      },
+    ],
     initialVector: 'Abuso de clave de lectura cloud para extracción masiva sin cifrado',
     vectorOptions: [
       'Abuso de clave de lectura cloud para extracción masiva sin cifrado',
