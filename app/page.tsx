@@ -1,7 +1,17 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Info, CheckCircle2, AlertCircle } from 'lucide-react';
+import Link from 'next/link';
+import {
+  CheckCircle2,
+  AlertCircle,
+  Gamepad2,
+  Target,
+  ShieldCheck,
+  ShieldAlert,
+  Sparkles,
+  Lightbulb,
+} from 'lucide-react';
 import { TopBar } from '@/components/TopBar';
 import { TimelineView } from '@/components/TimelineView';
 import { InvestigationPanel } from '@/components/InvestigationPanel';
@@ -364,36 +374,125 @@ export default function RetroForensicsDashboard() {
 
       {/* Toast Feedback */}
       {toast && (
-        <div className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs font-medium shadow-xl backdrop-blur-md transition bg-soc-panel/95 border-soc-borderStrong">
+        <div
+          className={`fixed bottom-4 right-4 z-50 flex items-center gap-2.5 rounded-2xl border-2 px-4 py-3 text-xs font-bold backdrop-blur-md transition ${
+            toast.type === 'ok'
+              ? 'border-emerald-400/70 bg-[#071820]/95 text-emerald-100 shadow-[4px_4px_0_rgba(16,185,129,0.28)]'
+              : 'border-rose-400/70 bg-[#1e0c18]/95 text-rose-100 shadow-[4px_4px_0_rgba(244,63,94,0.28)]'
+          }`}
+        >
           {toast.type === 'ok' ? (
             <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
           ) : (
-            <AlertCircle className="h-4 w-4 text-red-400 shrink-0" />
+            <AlertCircle className="h-4 w-4 text-rose-400 shrink-0" />
           )}
-          <span className="text-soc-text">{toast.message}</span>
+          <span>{toast.message}</span>
         </div>
       )}
 
       {/* Main Content */}
       <main className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-3 p-3 lg:p-4">
-        {/* Scenario Context Banner */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-soc-border bg-soc-panel/90 px-4 py-2.5">
-          <div className="flex items-start gap-2.5 max-w-4xl">
-            <Info className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
-            <div>
+        {/* Anime HQ Hero Banner */}
+        <section className="relative overflow-hidden rounded-2xl border-2 border-cyan-400/50 bg-[#070d1c] shadow-[5px_5px_0_rgba(34,211,238,0.24)]">
+          {/* Background illustration */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/game/hq-banner.jpg"
+            alt="Kira — Cuartel General Forense Anime"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-85"
+          />
+          {/* Left-to-right midnight gradient overlay for crisp text readability */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#060a14] via-[#060a14]/92 to-[#060a14]/25" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060a14]/80 via-transparent to-cyan-500/5" />
+
+          <div className="relative z-10 flex flex-col justify-between gap-4 p-4 sm:p-5 lg:flex-row lg:items-end">
+            <div className="max-w-3xl space-y-2.5">
+              {/* Top pill badges */}
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold text-soc-text">{scenario.title}</span>
-                <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-mono text-[10px] text-cyan-300">
+                <span className="anime-badge border-cyan-300/70 bg-cyan-500/20 text-cyan-200">
+                  <Sparkles className="h-3 w-3 text-amber-300" />
+                  MODO ANIME 2026
+                </span>
+                <span className="anime-badge border-violet-400/60 bg-violet-500/20 text-violet-200">
+                  {scenario.kidEmoji} {scenario.shortName}
+                </span>
+                <span className="anime-badge border-amber-400/60 bg-amber-500/15 text-amber-200">
                   Nivel: {scenario.difficulty}
                 </span>
               </div>
-              <p className="mt-0.5 text-[11px] text-soc-muted">{scenario.description}</p>
+
+              {/* Hero Title */}
+              <div>
+                <h1 className="text-xl font-black tracking-tight text-white drop-shadow-[0_2px_10px_rgba(34,211,238,0.35)] sm:text-2xl lg:text-3xl">
+                  Cuartel General Forense
+                </h1>
+                <p className="mt-1 text-xs font-semibold text-cyan-100/95 sm:text-sm">
+                  {scenario.title}
+                </p>
+                <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-slate-300 sm:text-xs">
+                  {scenario.description}
+                </p>
+              </div>
+
+              {/* Quick Hint Chip */}
+              <div className="inline-flex max-w-2xl items-start gap-2 rounded-xl border-2 border-amber-400/50 bg-[#141522]/85 px-3 py-1.5 text-[11px] text-amber-100 shadow-[3px_3px_0_rgba(245,158,11,0.2)] backdrop-blur-sm">
+                <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" />
+                <span>
+                  <strong className="text-amber-300">Pista:</strong> {scenario.alertHint}
+                </span>
+              </div>
+
+              {/* Energetic Action Buttons */}
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <Link
+                  href="/game"
+                  className="anime-btn inline-flex items-center gap-2 rounded-xl border-2 border-cyan-300 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 px-4 py-2 text-xs font-black uppercase tracking-wide text-slate-950"
+                >
+                  <Gamepad2 className="h-4 w-4" />
+                  Jugar Episodios (/game)
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setIsHypothesisOpen(true)}
+                  className="anime-btn inline-flex items-center gap-2 rounded-xl border-2 border-amber-300/80 bg-amber-400/20 px-4 py-2 text-xs font-black uppercase tracking-wide text-amber-100 backdrop-blur-sm hover:bg-amber-400/30"
+                >
+                  <Target className="h-4 w-4 text-amber-300" />
+                  ¡Adivina el inicio!
+                </button>
+              </div>
+            </div>
+
+            {/* Compact Anime Stat Chips */}
+            <div className="flex flex-wrap items-center gap-2 lg:flex-col lg:items-end">
+              <div className="inline-flex items-center gap-2 rounded-xl border-2 border-cyan-400/45 bg-[#091224]/90 px-3 py-1.5 text-[11px] font-bold text-cyan-100 shadow-[3px_3px_0_rgba(34,211,238,0.2)] backdrop-blur-sm">
+                <span className="font-mono text-cyan-300">
+                  {capturedCount}/{allEvents.length}
+                </span>
+                <span className="text-slate-300">pistas capturadas</span>
+              </div>
+              <div className="inline-flex items-center gap-2 rounded-xl border-2 border-violet-400/45 bg-[#0e1228]/90 px-3 py-1.5 text-[11px] font-bold text-violet-100 shadow-[3px_3px_0_rgba(167,139,250,0.2)] backdrop-blur-sm">
+                <span className="text-violet-300">Escenario</span>
+                <span className="font-mono text-white">{scenario.difficulty}</span>
+              </div>
+              <div
+                className={`inline-flex items-center gap-1.5 rounded-xl border-2 px-3 py-1.5 text-[11px] font-bold backdrop-blur-sm ${
+                  integrityResult?.isIntact !== false
+                    ? 'border-emerald-400/50 bg-[#071820]/90 text-emerald-200 shadow-[3px_3px_0_rgba(16,185,129,0.2)]'
+                    : 'border-rose-400/60 bg-[#1e0c18]/90 text-rose-200 shadow-[3px_3px_0_rgba(244,63,94,0.24)]'
+                }`}
+              >
+                {integrityResult?.isIntact !== false ? (
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                ) : (
+                  <ShieldAlert className="h-3.5 w-3.5 text-rose-400" />
+                )}
+                <span>
+                  SHA-256: {integrityResult?.isIntact !== false ? 'Íntegro' : '¡Alterado!'}
+                </span>
+              </div>
             </div>
           </div>
-          <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 px-3 py-1.5 text-[10px] text-amber-200 max-w-xs">
-            <strong>💡 Pista:</strong> {scenario.alertHint}
-          </div>
-        </div>
+        </section>
 
         {/* Kid-friendly Visual Attack Storyboard (12+) */}
         <AttackStoryMap

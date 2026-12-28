@@ -4,14 +4,23 @@
 
 @layer base {
   body {
+    background-color: #060a14;
     background-image:
-      radial-gradient(circle at 15% 0%, rgba(34, 211, 238, 0.06), transparent 38%),
-      radial-gradient(circle at 85% 0%, rgba(167, 139, 250, 0.05), transparent 36%);
+      radial-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+      radial-gradient(circle at 12% 0%, rgba(34, 211, 238, 0.14), transparent 42%),
+      radial-gradient(circle at 88% 4%, rgba(167, 139, 250, 0.13), transparent 40%),
+      radial-gradient(circle at 50% 100%, rgba(244, 63, 94, 0.08), transparent 45%);
+    background-size:
+      22px 22px,
+      100% 100%,
+      100% 100%,
+      100% 100%;
+    background-attachment: fixed;
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #273a52 #060a10;
+    scrollbar-color: #365070 #060a14;
   }
 
   *::-webkit-scrollbar {
@@ -20,16 +29,56 @@
   }
 
   *::-webkit-scrollbar-track {
-    background: #060a10;
+    background: #060a14;
   }
 
   *::-webkit-scrollbar-thumb {
-    background: #273a52;
-    border-radius: 4px;
+    background: #365070;
+    border-radius: 9999px;
   }
 
   *::-webkit-scrollbar-thumb:hover {
-    background: #365070;
+    background: #22d3ee;
+  }
+}
+
+@layer components {
+  .anime-panel {
+    @apply rounded-2xl border-2 border-cyan-500/30 bg-[#0b1324]/90 backdrop-blur-md;
+    box-shadow: 4px 4px 0 rgba(34, 211, 238, 0.22);
+  }
+
+  .anime-panel-cyan {
+    @apply rounded-2xl border-2 border-cyan-400/45 bg-[#0b1324]/90 backdrop-blur-md;
+    box-shadow: 4px 4px 0 rgba(34, 211, 238, 0.28);
+  }
+
+  .anime-panel-violet {
+    @apply rounded-2xl border-2 border-violet-400/45 bg-[#0e1228]/90 backdrop-blur-md;
+    box-shadow: 4px 4px 0 rgba(167, 139, 250, 0.24);
+  }
+
+  .anime-panel-amber {
+    @apply rounded-2xl border-2 border-amber-400/45 bg-[#121521]/90 backdrop-blur-md;
+    box-shadow: 4px 4px 0 rgba(245, 158, 11, 0.24);
+  }
+
+  .anime-badge {
+    @apply inline-flex items-center gap-1 rounded-full border-2 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider;
+    box-shadow: 2px 2px 0 rgba(6, 10, 20, 0.7);
+  }
+
+  .anime-btn {
+    @apply transition-all duration-150 ease-out hover:-translate-y-0.5 active:translate-y-0;
+    box-shadow: 2px 2px 0 rgba(6, 10, 20, 0.75);
+  }
+
+  .anime-btn:hover {
+    box-shadow: 3px 3px 0 rgba(34, 211, 238, 0.35);
+  }
+
+  .anime-btn:active {
+    box-shadow: 1px 1px 0 rgba(6, 10, 20, 0.8);
   }
 }
 

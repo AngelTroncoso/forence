@@ -10,6 +10,7 @@ import {
   Copy,
   Check,
   AlertTriangle,
+  Search,
 } from 'lucide-react';
 import { formatTimestampMs } from '@/lib/forensics';
 import type { OCSFEvent } from '@/lib/types';
@@ -25,16 +26,43 @@ interface InspectorPanelProps {
 
 function severityBadge(sev: OCSFEvent['severity']) {
   const styles: Record<OCSFEvent['severity'], string> = {
-    critical: 'border-red-500/50 bg-red-500/15 text-red-300',
-    high: 'border-orange-500/50 bg-orange-500/15 text-orange-300',
-    medium: 'border-amber-500/50 bg-amber-500/15 text-amber-300',
-    low: 'border-sky-500/40 bg-sky-500/10 text-sky-300',
-    info: 'border-slate-500/40 bg-slate-500/10 text-slate-300',
+    critical: 'border-rose-400/70 bg-rose-500/25 text-rose-200',
+    high: 'border-orange-400/70 bg-orange-500/25 text-orange-200',
+    medium: 'border-amber-400/70 bg-amber-500/25 text-amber-200',
+    low: 'border-sky-400/60 bg-sky-500/20 text-sky-200',
+    info: 'border-slate-500/60 bg-slate-500/20 text-slate-200',
   };
   return (
-    <span className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${styles[sev]}`}>
+    <span
+      className={`anime-badge rounded-full border-2 px-2 py-0.5 font-mono text-[10px] font-black uppercase ${styles[sev]}`}
+    >
       {sev}
     </span>
+  );
+}
+
+function KiraAvatar() {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <span
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-cyan-300 bg-cyan-900 text-lg"
+        aria-hidden="true"
+      >
+        🕵️‍♀️
+      </span>
+    );
+  }
+
+  return (
+    /* eslint-disable-next-line @next/next/no-img-element */
+    <img
+      src="/game/hero-detective.jpg"
+      alt="Kira"
+      onError={() => setFailed(true)}
+      className="h-9 w-9 shrink-0 rounded-full border-2 border-cyan-300 object-cover object-top shadow-[0_0_10px_rgba(34,211,238,0.5)]"
+    />
   );
 }
 
@@ -50,15 +78,21 @@ export function InspectorPanel({
 
   if (!event) {
     return (
-      <aside className="flex h-full flex-col rounded-lg border border-soc-border bg-soc-panel p-4">
-        <div className="border-b border-soc-border pb-2">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-soc-text">
-            Inspector de Evento (OCSF)
+      <aside className="anime-panel anime-panel-cyan flex h-full flex-col overflow-hidden rounded-2xl border-2 border-cyan-400/40 bg-soc-panel/95 shadow-[4px_4px_0_rgba(34,211,238,0.22)]">
+        <div className="flex items-center gap-2 border-b-2 border-slate-800/90 bg-gradient-to-r from-cyan-950/60 to-soc-panelAlt px-3.5 py-2.5">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-xl border-2 border-cyan-400/50 bg-cyan-500/20 text-cyan-200">
+            <Search className="h-3.5 w-3.5" />
+          </span>
+          <h2 className="text-xs font-black uppercase tracking-wider text-white">
+            Lupa de Kira · Inspector OCSF
           </h2>
         </div>
-        <div className="flex flex-1 flex-col items-center justify-center text-center text-xs text-soc-muted px-4">
-          <Code2 className="mb-2 h-8 w-8 text-soc-borderStrong" />
-          <p>Haz clic en cualquier punto de la línea de tiempo o fila de la tabla para inspeccionar su payload OCSF y su contexto educativo.</p>
+        <div className="flex flex-1 flex-col items-center justify-center gap-2 px-5 text-center text-xs text-slate-400">
+          <KiraAvatar />
+          <p className="font-medium leading-relaxed">
+            Haz clic en cualquier burbuja del Escáner Temporal o fila de la Bitácora para que{' '}
+            <strong className="text-cyan-200">Kira</strong> analice su pista OCSF.
+          </p>
         </div>
       </aside>
     );
@@ -91,53 +125,59 @@ export function InspectorPanel({
   };
 
   return (
-    <aside className="flex h-full flex-col rounded-lg border border-soc-border bg-soc-panel overflow-hidden">
+    <aside className="anime-panel anime-panel-cyan flex h-full flex-col overflow-hidden rounded-2xl border-2 border-cyan-400/40 bg-soc-panel/95 shadow-[4px_4px_0_rgba(34,211,238,0.22)]">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-soc-border bg-soc-panelAlt/70 px-3 py-2">
-        <div>
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-soc-text">
-            Inspector · <span className="font-mono text-cyan-300">{event.id}</span>
-          </h2>
-          <p className="font-mono text-[10px] text-soc-muted">
-            {formatTimestampMs(event.ts)} UTC
-          </p>
+      <div className="flex items-center justify-between border-b-2 border-slate-800/90 bg-gradient-to-r from-cyan-950/65 via-soc-panelAlt to-violet-950/45 px-3.5 py-2.5">
+        <div className="flex items-center gap-2">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-xl border-2 border-cyan-400/50 bg-cyan-500/20 text-cyan-200">
+            <Search className="h-3.5 w-3.5" />
+          </span>
+          <div>
+            <h2 className="text-xs font-black uppercase tracking-wider text-white">
+              Lupa de Kira · <span className="font-mono text-cyan-300">{event.id}</span>
+            </h2>
+            <p className="font-mono text-[10px] font-semibold text-slate-400">
+              {formatTimestampMs(event.ts)} UTC · Inspector OCSF
+            </p>
+          </div>
         </div>
         {severityBadge(event.severity)}
       </div>
 
       {/* Scrollable Body */}
-      <div className="flex-1 overflow-y-auto p-3 space-y-3 text-xs">
+      <div className="flex-1 space-y-3 overflow-y-auto p-3.5 text-xs">
         {event.tampered && (
-          <div className="flex items-start gap-2 rounded-md border border-red-500/50 bg-red-500/15 p-2 text-[11px] text-red-200">
-            <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-red-300" />
+          <div className="flex items-start gap-2 rounded-2xl border-2 border-rose-400/60 bg-rose-500/15 p-2.5 text-[11px] text-rose-100">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
             <span>
-              <strong>Evidencia manipulada:</strong> un campo de este evento fue alterado manualmente. Ejecuta la verificación SHA-256 en el panel izquierdo.
+              <strong>¡Evidencia manipulada!</strong> Un campo de este evento fue alterado. Verifica
+              el sello SHA-256 en la Caja de Herramientas.
             </span>
           </div>
         )}
 
         {/* Summary & Quick Meta */}
-        <div className="space-y-1.5">
-          <p className="text-xs font-semibold text-soc-text leading-snug">{event.summary}</p>
+        <div className="space-y-2">
+          <p className="text-xs font-bold leading-snug text-white">{event.summary}</p>
           <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-            <div className="rounded border border-soc-border bg-soc-bg p-1.5">
-              <span className="text-soc-muted block">Carril</span>
-              <span className="font-medium text-soc-text">{event.track}</span>
+            <div className="rounded-xl border border-slate-700/80 bg-[#060c16] p-2">
+              <span className="block font-bold text-slate-400">Carril</span>
+              <span className="font-bold text-white">{event.track}</span>
             </div>
-            <div className="rounded border border-soc-border bg-soc-bg p-1.5">
-              <span className="text-soc-muted block">Táctica MITRE</span>
-              <span className="font-medium text-cyan-300">
+            <div className="rounded-xl border border-slate-700/80 bg-[#060c16] p-2">
+              <span className="block font-bold text-slate-400">Táctica MITRE</span>
+              <span className="font-bold text-cyan-300">
                 {event.mitre_tactic}
                 {event.mitre_technique ? ` (${event.mitre_technique})` : ''}
               </span>
             </div>
-            <div className="rounded border border-soc-border bg-soc-bg p-1.5">
-              <span className="text-soc-muted block">Actor</span>
-              <span className="font-mono text-soc-text break-all">{event.actor}</span>
+            <div className="rounded-xl border border-slate-700/80 bg-[#060c16] p-2">
+              <span className="block font-bold text-slate-400">Actor</span>
+              <span className="break-all font-mono font-semibold text-slate-200">{event.actor}</span>
             </div>
-            <div className="rounded border border-soc-border bg-soc-bg p-1.5">
-              <span className="text-soc-muted block">Host</span>
-              <span className="font-mono text-soc-text break-all">{event.host}</span>
+            <div className="rounded-xl border border-slate-700/80 bg-[#060c16] p-2">
+              <span className="block font-bold text-slate-400">Host</span>
+              <span className="break-all font-mono font-semibold text-slate-200">{event.host}</span>
             </div>
           </div>
         </div>
@@ -147,10 +187,10 @@ export function InspectorPanel({
           <button
             type="button"
             onClick={() => onUseAsPivot(event)}
-            className={`flex items-center justify-center gap-1.5 rounded-md border py-1.5 text-[11px] font-medium transition ${
+            className={`anime-btn flex items-center justify-center gap-1.5 rounded-xl border-2 py-2 text-[11px] font-extrabold transition hover:-translate-y-0.5 ${
               isPivot
-                ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200'
-                : 'border-cyan-500/40 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20'
+                ? 'border-cyan-300 bg-cyan-500/25 text-cyan-100 shadow-[2px_2px_0_rgba(34,211,238,0.35)]'
+                : 'border-cyan-400/50 bg-cyan-500/12 text-cyan-200 hover:bg-cyan-500/22'
             }`}
           >
             <Crosshair className="h-3.5 w-3.5" />
@@ -160,10 +200,10 @@ export function InspectorPanel({
           <button
             type="button"
             onClick={() => onTogglePatientZeroGuess(event)}
-            className={`flex items-center justify-center gap-1.5 rounded-md border py-1.5 text-[11px] font-medium transition ${
+            className={`anime-btn flex items-center justify-center gap-1.5 rounded-xl border-2 py-2 text-[11px] font-extrabold transition hover:-translate-y-0.5 ${
               isPatientZeroGuess
-                ? 'border-violet-400 bg-violet-500/25 text-violet-100'
-                : 'border-violet-500/40 bg-violet-500/10 text-violet-300 hover:bg-violet-500/20'
+                ? 'border-violet-300 bg-violet-500/25 text-violet-100 shadow-[2px_2px_0_rgba(167,139,250,0.35)]'
+                : 'border-violet-400/50 bg-violet-500/12 text-violet-200 hover:bg-violet-500/22'
             }`}
           >
             <Flag className="h-3.5 w-3.5" />
@@ -171,19 +211,28 @@ export function InspectorPanel({
           </button>
         </div>
 
-        {/* Educational Mode */}
-        <div className="rounded-xl border border-cyan-500/35 bg-gradient-to-b from-cyan-950/35 to-soc-bg p-3 space-y-2">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold text-cyan-200">
-            <GraduationCap className="h-4 w-4 text-amber-300" />
-            <span>¿Qué pasó aquí? (Explicación fácil)</span>
+        {/* Educational Mode with Kira Avatar */}
+        <div className="space-y-2.5 rounded-2xl border-2 border-cyan-400/45 bg-gradient-to-br from-cyan-950/45 via-[#07111e] to-violet-950/30 p-3 shadow-[3px_3px_0_rgba(34,211,238,0.18)]">
+          <div className="flex items-center gap-2.5">
+            <KiraAvatar />
+            <div className="min-w-0 leading-tight">
+              <div className="flex items-center gap-1 text-[11px] font-black text-cyan-100">
+                <GraduationCap className="h-3.5 w-3.5 text-amber-300" />
+                <span>¿Qué pasó aquí? (Explicación fácil)</span>
+              </div>
+              <p className="text-[10px] font-bold text-cyan-300/90">
+                Nota de campo de Kira
+              </p>
+            </div>
           </div>
-          <p className="text-[11px] leading-relaxed text-soc-text/95">
-            {event.education}
-          </p>
-          <div className="flex items-start gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-950/25 p-2 text-[10px] text-emerald-100">
-            <Shield className="h-3.5 w-3.5 shrink-0 mt-0.5 text-emerald-300" />
+
+          <p className="text-[11px] leading-relaxed text-slate-100">{event.education}</p>
+
+          <div className="flex items-start gap-2 rounded-xl border border-emerald-400/40 bg-emerald-950/30 p-2.5 text-[10px] text-emerald-100">
+            <Shield className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-300" />
             <span>
-              <strong className="text-emerald-300">Tip para defenderse:</strong> {event.defense_tip}
+              <strong className="text-emerald-300">Tip para defenderse:</strong>{' '}
+              {event.defense_tip}
             </span>
           </div>
         </div>
@@ -191,19 +240,19 @@ export function InspectorPanel({
         {/* Raw OCSF JSON */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-soc-muted">
-              <Code2 className="h-3.5 w-3.5" /> Payload OCSF Simplificado
+            <span className="flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-slate-400">
+              <Code2 className="h-3.5 w-3.5 text-cyan-400" /> Payload OCSF Simplificado
             </span>
             <button
               type="button"
               onClick={handleCopyJson}
-              className="flex items-center gap-1 text-[10px] font-mono text-cyan-400 hover:underline"
+              className="anime-btn inline-flex items-center gap-1 rounded-lg border border-cyan-400/35 bg-cyan-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-cyan-200 hover:bg-cyan-500/20"
             >
               {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
               {copied ? 'Copiado' : 'Copiar'}
             </button>
           </div>
-          <pre className="max-h-56 overflow-auto rounded-md border border-soc-border bg-soc-bg p-2.5 font-mono text-[10px] leading-relaxed text-slate-300">
+          <pre className="max-h-56 overflow-auto rounded-2xl border-2 border-slate-800 bg-[#040810] p-3 font-mono text-[10px] leading-relaxed text-slate-300">
             {JSON.stringify(displayPayload, null, 2)}
           </pre>
         </div>

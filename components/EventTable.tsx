@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import { AlertTriangle, Crosshair, Flag } from 'lucide-react';
+import { AlertTriangle, Crosshair, Flag, ScrollText } from 'lucide-react';
 import { formatDuration, formatTimestampMs } from '@/lib/forensics';
-import type { OCSFEvent } from '@/lib/types';
+import type { OCSFEvent, TelemetryTrack } from '@/lib/types';
 
 interface EventTableProps {
   events: OCSFEvent[]; // filtered events
@@ -14,6 +14,13 @@ interface EventTableProps {
   pivotActive: boolean;
   patientZeroGuessId: string | null;
 }
+
+const TRACK_CHIP_STYLES: Record<TelemetryTrack, string> = {
+  Identidad: 'border-sky-400/45 bg-sky-500/15 text-sky-200',
+  'Procesos / RMM': 'border-amber-400/45 bg-amber-500/15 text-amber-200',
+  'Agentes IA / MCP': 'border-violet-400/45 bg-violet-500/15 text-violet-200',
+  'Red / Exfiltración': 'border-cyan-400/45 bg-cyan-500/15 text-cyan-200',
+};
 
 export function EventTable({
   events,
@@ -37,34 +44,39 @@ export function EventTable({
   }, [allCapturedEvents]);
 
   return (
-    <section className="rounded-lg border border-soc-border bg-soc-panel overflow-hidden">
-      <div className="flex items-center justify-between border-b border-soc-border bg-soc-panelAlt/60 px-3 py-2">
-        <h3 className="text-[11px] font-semibold uppercase tracking-wider text-soc-text">
-          Flujo de Eventos Preservados ({events.length}/{allCapturedEvents.length})
-        </h3>
-        <span className="font-mono text-[10px] text-soc-muted">
-          Esquema OCSF simplificado · inmutable en memoria
+    <section className="anime-panel anime-panel-amber overflow-hidden rounded-2xl border-2 border-amber-400/40 bg-soc-panel/95 shadow-[4px_4px_0_rgba(245,158,11,0.22)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-800/90 bg-gradient-to-r from-amber-950/45 via-soc-panelAlt to-cyan-950/35 px-4 py-2.5">
+        <div className="flex items-center gap-2">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-xl border-2 border-amber-400/55 bg-amber-500/20 text-amber-200">
+            <ScrollText className="h-3.5 w-3.5" />
+          </span>
+          <h3 className="text-xs font-black uppercase tracking-wider text-white">
+            Bitácora de Pistas Capturadas ({events.length}/{allCapturedEvents.length})
+          </h3>
+        </div>
+        <span className="anime-badge rounded-full border border-emerald-400/40 bg-emerald-500/12 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-200">
+          OCSF · Registro inmutable
         </span>
       </div>
 
       <div className="max-h-72 overflow-auto">
-        <table className="w-full text-left text-[11px] border-collapse">
-          <thead className="sticky top-0 z-10 bg-soc-bg/95 font-mono text-[10px] uppercase text-soc-muted border-b border-soc-border">
+        <table className="w-full border-collapse text-left text-[11px]">
+          <thead className="sticky top-0 z-10 border-b-2 border-slate-800 bg-[#060c16]/95 font-mono text-[10px] font-black uppercase text-slate-400">
             <tr>
-              <th className="px-2.5 py-2">ID</th>
-              <th className="px-2.5 py-2">Timestamp (UTC)</th>
-              <th className="px-2.5 py-2">Δt</th>
-              <th className="px-2.5 py-2">Carril</th>
-              <th className="px-2.5 py-2">Evento / Resumen</th>
-              <th className="px-2.5 py-2">Táctica MITRE</th>
-              <th className="px-2.5 py-2 text-right">Hash</th>
+              <th className="px-3 py-2.5">ID</th>
+              <th className="px-3 py-2.5">Timestamp (UTC)</th>
+              <th className="px-3 py-2.5">Δt</th>
+              <th className="px-3 py-2.5">Carril</th>
+              <th className="px-3 py-2.5">Pista / Resumen</th>
+              <th className="px-3 py-2.5">Táctica MITRE</th>
+              <th className="px-3 py-2.5 text-right">Sello Hash</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-soc-border/50">
+          <tbody className="divide-y divide-slate-800/70">
             {events.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-6 text-center text-soc-muted">
-                  Ningún evento coincide con el filtro forense actual.
+                <td colSpan={7} className="px-4 py-7 text-center font-medium text-slate-400">
+                  Ninguna pista coincide con el filtro forense actual.
                 </td>
               </tr>
             ) : (
@@ -79,54 +91,58 @@ export function EventTable({
                   <tr
                     key={ev.id}
                     onClick={() => onSelectEvent(ev)}
-                    className={`cursor-pointer transition ${
+                    className={`cursor-pointer transition-colors duration-100 ${
                       isSelected
-                        ? 'bg-cyan-500/15'
+                        ? 'bg-cyan-500/20 shadow-[inset_3px_0_0_#22d3ee]'
                         : ev.tampered
-                          ? 'bg-red-500/15 hover:bg-red-500/20'
-                          : 'hover:bg-soc-panelAlt/70'
+                          ? 'bg-rose-500/18 hover:bg-rose-500/28'
+                          : 'hover:bg-violet-500/12'
                     }`}
                   >
-                    <td className="px-2.5 py-1.5 font-mono font-semibold text-soc-text whitespace-nowrap">
-                      <span className="inline-flex items-center gap-1">
+                    <td className="whitespace-nowrap px-3 py-2 font-mono font-black text-white">
+                      <span className="inline-flex items-center gap-1.5">
                         {ev.is_detection_alert && (
-                          <AlertTriangle className="h-3 w-3 text-red-400" />
+                          <AlertTriangle className="h-3.5 w-3.5 text-rose-400" />
                         )}
-                        {isPivot && <Crosshair className="h-3 w-3 text-cyan-300" />}
-                        {isPz && <Flag className="h-3 w-3 text-violet-400 fill-violet-400" />}
+                        {isPivot && <Crosshair className="h-3.5 w-3.5 text-cyan-300" />}
+                        {isPz && <Flag className="h-3.5 w-3.5 fill-violet-400 text-violet-200" />}
                         {ev.id}
                       </span>
                     </td>
-                    <td className="px-2.5 py-1.5 font-mono text-soc-muted whitespace-nowrap">
+                    <td className="whitespace-nowrap px-3 py-2 font-mono text-slate-300">
                       {formatTimestampMs(ev.ts)}
                     </td>
                     <td
-                      className={`px-2.5 py-1.5 font-mono whitespace-nowrap ${
-                        isBurst ? 'font-bold text-rose-300' : 'text-soc-muted'
+                      className={`whitespace-nowrap px-3 py-2 font-mono ${
+                        isBurst ? 'font-black text-rose-300' : 'text-slate-400'
                       }`}
                     >
                       {dt === undefined ? '—' : formatDuration(dt)}
                     </td>
-                    <td className="px-2.5 py-1.5 whitespace-nowrap">
-                      <span className="rounded border border-soc-border bg-soc-bg px-1.5 py-0.5 text-[10px] text-soc-text">
+                    <td className="whitespace-nowrap px-3 py-2">
+                      <span
+                        className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${
+                          TRACK_CHIP_STYLES[ev.track]
+                        }`}
+                      >
                         {ev.track}
                       </span>
                     </td>
-                    <td className="px-2.5 py-1.5 text-soc-text max-w-xs truncate">
+                    <td className="max-w-xs truncate px-3 py-2 font-medium text-slate-100">
                       {ev.summary}
                     </td>
-                    <td className="px-2.5 py-1.5 whitespace-nowrap">
+                    <td className="whitespace-nowrap px-3 py-2">
                       <span
-                        className={`text-[10px] ${
+                        className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${
                           ev.mitre_tactic === 'Legitimate Activity'
-                            ? 'text-soc-muted'
-                            : 'font-medium text-cyan-300'
+                            ? 'border-slate-700 bg-slate-900/70 text-slate-400'
+                            : 'border-cyan-400/40 bg-cyan-500/15 text-cyan-200'
                         }`}
                       >
                         {ev.mitre_tactic}
                       </span>
                     </td>
-                    <td className="px-2.5 py-1.5 text-right font-mono text-[10px] text-emerald-300/80 whitespace-nowrap">
+                    <td className="whitespace-nowrap px-3 py-2 text-right font-mono text-[10px] font-bold text-emerald-300">
                       {ev.integrity_sha256.slice(0, 8)}…
                     </td>
                   </tr>
