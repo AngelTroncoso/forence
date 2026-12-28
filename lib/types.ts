@@ -45,6 +45,15 @@ export interface OCSFEvent {
   tampered?: boolean;
 }
 
+export interface MlTechniqueSpec {
+  name: string;
+  category: 'Estadística' | 'ML No Supervisado' | 'Secuencias / Grafos' | 'NLP / Embeddings' | 'ML Supervisado';
+  howToFindPatientZero: string;
+  features: string[];
+  signal: string;
+  library: string;
+}
+
 export interface ScenarioDefinition {
   id: ScenarioId;
   shortName: string;
@@ -55,6 +64,8 @@ export interface ScenarioDefinition {
   initialVector: string;
   vectorOptions: string[];
   recommendedIocs: { label: string; value: string; note: string }[];
+  mlSummary: string;
+  mlTechniques: MlTechniqueSpec[];
   difficulty: 'Básico' | 'Intermedio' | 'Avanzado';
   alertHint: string;
 }

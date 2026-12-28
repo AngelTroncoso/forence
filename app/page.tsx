@@ -8,6 +8,7 @@ import { InvestigationPanel } from '@/components/InvestigationPanel';
 import { InspectorPanel } from '@/components/InspectorPanel';
 import { HypothesisModal } from '@/components/HypothesisModal';
 import { EventTable } from '@/components/EventTable';
+import { MlPlaybookCard } from '@/components/MlPlaybookCard';
 import { SCENARIOS, generateScenarioEvents } from '@/lib/scenarios';
 import { eventsToJsonl, parseJsonlToEvents, verifyEventChain } from '@/lib/crypto';
 import {
@@ -392,6 +393,9 @@ export default function RetroForensicsDashboard() {
             <strong>Pista:</strong> {scenario.alertHint}
           </div>
         </div>
+
+        {/* Data Analytics & ML Playbook for active scenario */}
+        <MlPlaybookCard scenario={scenario} />
 
         {/* 3-Column SOC Workspace */}
         <div className="grid flex-1 grid-cols-1 gap-3 lg:grid-cols-[310px_minmax(0,1fr)_330px]">

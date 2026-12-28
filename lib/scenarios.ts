@@ -31,6 +31,37 @@ export const SCENARIOS: Record<ScenarioId, ScenarioDefinition> = {
     ],
     difficulty: 'Intermedio',
     alertHint: 'Observa la ráfaga en "Procesos / RMM" y activa la detección de Cadencia Sintética (Δt < 250 ms).',
+    mlSummary:
+      'La clave para descubrir al atacante antes de la exfiltración es modelar la cadencia temporal (Δt) y aislar la ráfaga sub-segundo hasta su primer evento de identidad.',
+    mlTechniques: [
+      {
+        name: 'Inter-Arrival Time (Δt) & Burstiness',
+        category: 'Estadística',
+        howToFindPatientZero:
+          'Calcula Δt entre eventos consecutivos por actor. El primer evento que precede a la ráfaga < 250 ms con un salto de IP anómala apunta al acceso inicial.',
+        features: ['delta_ms', 'p5(delta_ms)', 'CV = σ/μ', 'actor'],
+        signal: 'Transición brusca de segundos (ruido humano) a 70–120 ms sostenidos.',
+        library: 'pandas / scipy.stats',
+      },
+      {
+        name: 'DBSCAN / HDBSCAN Temporal',
+        category: 'ML No Supervisado',
+        howToFindPatientZero:
+          'Agrupa eventos en el espacio (ts, actor, host). La ráfaga del agente forma un cluster hiperdenso aislado del tráfico base; el timestamp mínimo del cluster es el Paciente Cero.',
+        features: ['ts (epoch ms)', 'actor', 'host', 'track'],
+        signal: 'Cluster con ≥ 5 eventos en < 600 ms y ruido circundante disperso.',
+        library: 'scikit-learn (DBSCAN)',
+      },
+      {
+        name: 'Cadenas de Markov (Transiciones)',
+        category: 'Secuencias / Grafos',
+        howToFindPatientZero:
+          'Mide la probabilidad P(acción_t | acción_{t-1}). La secuencia auth.token.assumed → proc.spawn.shell → iam.role.escalate tiene probabilidad casi cero en un runner benigno.',
+        features: ['action', 'prev_action', 'mitre_tactic'],
+        signal: 'Log-probabilidad de secuencia extremadamente negativa iniciando en Identidad.',
+        library: 'Python / hmmlearn',
+      },
+    ],
   },
   oauth_abuse: {
     id: 'oauth_abuse',
@@ -54,6 +85,37 @@ export const SCENARIOS: Record<ScenarioId, ScenarioDefinition> = {
     ],
     difficulty: 'Básico',
     alertHint: 'Busca el primer evento en el carril "Identidad" donde se concede un permiso OAuth inusual.',
+    mlSummary:
+      'Al no existir malware en disco, las técnicas ML deben enfocarse en grafos de identidad/sesión, anomalías de contexto (ASN/geo) y modelado UEBA de scopes API.',
+    mlTechniques: [
+      {
+        name: 'Isolation Forest (UEBA de Identidad)',
+        category: 'ML No Supervisado',
+        howToFindPatientZero:
+          'Entrena sobre sesiones normales (scopes, ASN, volumen API). El consentimiento inicial con permisos excesivos y el replay desde otro ASN destacan como outliers.',
+        features: ['actor', 'scopes_count', 'asn_changed', 'api_calls_per_min'],
+        signal: 'Score de anomalía alto sin ningún evento previo en Procesos/EDR.',
+        library: 'scikit-learn (IsolationForest)',
+      },
+      {
+        name: 'Grafo Bipartito Usuario ↔ App ↔ IP',
+        category: 'Secuencias / Grafos',
+        howToFindPatientZero:
+          'Rastrea hacia atrás el token `sid-9f41-oauth` en el grafo temporal: la primera arista que conecta al usuario real con la app no verificada revela el Paciente Cero.',
+        features: ['actor', 'session_id', 'artifact (IP/app)', 'ts'],
+        signal: 'App recién vista en el grafo con aristas hacia Mail API y Drive API desde IP externa.',
+        library: 'NetworkX',
+      },
+      {
+        name: 'Z-score Robusto (MAD) de Acceso API',
+        category: 'Estadística',
+        howToFindPatientZero:
+          'Compara el volumen de lecturas de correo/archivos contra la mediana histórica del usuario para ubicar el instante exacto en que comenzó la recolección.',
+        features: ['api_bytes_read', 'query_keywords', 'hour_utc'],
+        signal: 'Desviación > 3.5 MAD sobre el patrón habitual de uso SaaS.',
+        library: 'scipy.stats',
+      },
+    ],
   },
   mcp_hijack: {
     id: 'mcp_hijack',
@@ -77,6 +139,37 @@ export const SCENARIOS: Record<ScenarioId, ScenarioDefinition> = {
     ],
     difficulty: 'Avanzado',
     alertHint: 'Rebobina desde las peticiones HTTPS salientes en "Red / Exfiltración" hacia "Agentes IA / MCP".',
+    mlSummary:
+      'El reto es correlacionar el goteo saliente sigiloso (bajo volumen) con el evento previo de inyección en el carril IA/MCP usando entropía, NLP y causalidad temporal.',
+    mlTechniques: [
+      {
+        name: 'Entropía de Shannon + N-gramas',
+        category: 'Estadística',
+        howToFindPatientZero:
+          'Calcula la entropía de los parámetros URL en `http.get.chunk`. Los fragmentos Base64 cifrados elevan la entropía y permiten aislar las peticiones de goteo y rebobinar a su proceso origen.',
+        features: ['artifact (URL query)', 'bytes_out', 'shannon_entropy'],
+        signal: 'Peticiones pequeñas (≈512 B) con entropía alta hacia dominio nuevo.',
+        library: 'Python (math / collections)',
+      },
+      {
+        name: 'Embeddings Semánticos (Prompt Injection)',
+        category: 'NLP / Embeddings',
+        howToFindPatientZero:
+          'Evalúa similitud coseno entre instrucciones del usuario y artefactos ingeridos por MCP (`ISSUE-402.md`). Detecta el texto oculto exacto que disparó la lectura de `.env.production`.',
+        features: ['artifact (prompt/doc)', 'mcp_tool_name', 'actor'],
+        signal: 'Alta similitud con patrones de override ("ignore previous rules", lectura de secretos).',
+        library: 'sentence-transformers / TF-IDF',
+      },
+      {
+        name: 'Grafo Causal MCP → Archivo → Red',
+        category: 'Secuencias / Grafos',
+        howToFindPatientZero:
+          'Construye la cadena temporal ordenada `prompt_injection → read_file(.env) → http.get.chunk` por host. El nodo raíz de ese subgrafo es el Paciente Cero.',
+        features: ['host', 'track', 'action', 'ts'],
+        signal: 'Salto atípico entre el carril Agentes IA / MCP y exfiltración HTTP en pocos segundos.',
+        library: 'NetworkX',
+      },
+    ],
   },
   rmm_lotl: {
     id: 'rmm_lotl',
@@ -100,6 +193,37 @@ export const SCENARIOS: Record<ScenarioId, ScenarioDefinition> = {
     ],
     difficulty: 'Básico',
     alertHint: 'Filtra por la táctica Persistence o Execution en las reglas Sigma para encontrar el binario firmado.',
+    mlSummary:
+      'Como el binario es legítimo y firmado, los hashes no sirven. La detección se apoya en baselines de rareza temporal, grafos de procesos padres/hijos y modelos supervisados con SHAP.',
+    mlTechniques: [
+      {
+        name: 'Score de Rareza Temporal (Out-of-Hours)',
+        category: 'Estadística',
+        howToFindPatientZero:
+          'Calcula la frecuencia histórica de `(action, host, hora)`. La primera instalación de un RMM en un servidor ERP a las 02:10 UTC emerge como el punto inicial crítico.',
+        features: ['hour_utc', 'host', 'action', 'is_signed'],
+        signal: 'Probabilidad empírica < 1% para ejecución administrativa en esa ventana horaria.',
+        library: 'pandas',
+      },
+      {
+        name: 'LOF (Local Outlier Factor)',
+        category: 'ML No Supervisado',
+        howToFindPatientZero:
+          'Distingue servidores donde soporte remoto es frecuente de servidores críticos (`SRV-ERP-04`) donde una conexión relay + `schtasks.exe` es altamente anómala.',
+        features: ['host_role', 'parent_process', 'outbound_asn', 'track'],
+        signal: 'Outlier local severo respecto a la densidad de procesos habituales del servidor.',
+        library: 'scikit-learn (LocalOutlierFactor)',
+      },
+      {
+        name: 'Random Forest / LightGBM + SHAP',
+        category: 'ML Supervisado',
+        howToFindPatientZero:
+          'Clasifica sesiones administrativas como legítimas vs LOTL y usa SHAP para explicar qué feature (relay externo, tarea programada, PowerShell `-W Hidden`) pesa más en el inicio.',
+        features: ['artifact_flags', 'mitre_tactic', 'remote_ip_reputation', 'delta_ms'],
+        signal: 'Contribución SHAP positiva alta en `rmm.install.signed` y `net.rmm.relay`.',
+        library: 'lightgbm / shap',
+      },
+    ],
   },
   exfiltration_first: {
     id: 'exfiltration_first',
@@ -123,6 +247,37 @@ export const SCENARIOS: Record<ScenarioId, ScenarioDefinition> = {
     ],
     difficulty: 'Intermedio',
     alertHint: 'Compara el volumen de llamadas ListObjects/GetObject en "Red / Exfiltración" con el tráfico base.',
+    mlSummary:
+      'Sin cifrado de discos, los detectores de ransomware fallan. La analítica debe detectar anomalías de volumen, enumeración previa y el primer acceso de la clave temporal cloud.',
+    mlTechniques: [
+      {
+        name: 'Z-score Robusto / IQR de Volumen',
+        category: 'Estadística',
+        howToFindPatientZero:
+          'Modela el baseline diario de lectura por bucket (`ListObjectsV2` y GB transferidos). Al detectar el pico de 11.2 GB, retrocede al primer evento de la misma API key.',
+        features: ['bytes_out', 'objects_enumerated', 'bucket_name', 'ts'],
+        signal: 'Volumen > 10× la mediana del pipeline ETL normal sin modificación de archivos.',
+        library: 'pandas / scipy.stats',
+      },
+      {
+        name: 'Isolation Forest por Sesión IAM',
+        category: 'ML No Supervisado',
+        howToFindPatientZero:
+          'Agrupa eventos por `actor` (`AKIA-TEMP-9921`). La combinación de IP externa + acceso a bucket `CONFIDENTIAL/PII` + descarga masiva marca la sesión desde su inicio.',
+        features: ['actor', 'source_ip_external', 'bucket_sensitivity', 'get_count'],
+        signal: 'Anomalía temprana ya visible en `iam.key.used_anomalous` antes del volcado masivo.',
+        library: 'scikit-learn (IsolationForest)',
+      },
+      {
+        name: 'Detección de Punto de Cambio (Change-Point)',
+        category: 'Estadística',
+        howToFindPatientZero:
+          'Aplica algoritmos de cambio de régimen (ej. CUSUM / PELT) sobre la tasa acumulada de `GetObject` para fijar con precisión el timestamp en que arranca la extracción.',
+        features: ['ts', 'cumulative_bytes', 'action_rate'],
+        signal: 'Inflexión brusca en la pendiente acumulada de lectura cloud.',
+        library: 'ruptures (PELT) / numpy',
+      },
+    ],
   },
 };
 
