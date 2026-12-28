@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="./public/retroforensics-banner.jpg" alt="RetroForensics 2026 — Futuristic DFIR Banner" width="100%" />
+<img src="./public/game/hq-banner.jpg" alt="RetroForensics 2026 — Cuartel General Forense Modo Anime" width="100%" />
 
-# RetroForensics 2026
+# RetroForensics 2026 · Modo Anime
 
-**Laboratorio educativo interactivo de DFIR (*Digital Forensics and Incident Response*) para simular ciberataques de 2026, practicar _Time-Travel Forensics_ y aplicar técnicas de Analítica de Datos y Machine Learning para descubrir el _Paciente Cero_.**
+**Plataforma educativa interactiva de DFIR (*Digital Forensics and Incident Response*) 100% en estética Anime / Manga-Tech para simular ciberataques de 2026, practicar _Time-Travel Forensics_, aplicar Analítica de Datos y Machine Learning, y jugar la campaña _CyberQuest 2026_.**
 
 <p align="center">
   <img src="https://img.shields.io/badge/Next.js-14_App_Router-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 14" />
@@ -21,11 +21,29 @@
   <img src="https://img.shields.io/badge/Data_Science-ML_Playbook_Included-F59E0B?style=flat-square&logo=scikitlearn&logoColor=060A10" alt="ML Playbook" />
   <img src="https://img.shields.io/badge/Runtime-Edge_API_Route-38BDF8?style=flat-square" alt="Edge API" />
   <img src="https://img.shields.io/badge/Game_Mode-Anime_%2F_CyberQuest-EC4899?style=flat-square" alt="Game Mode / Anime" />
+  <img src="https://img.shields.io/badge/UI_Style-Full_Manga--Tech-8B5CF6?style=flat-square" alt="Full Manga-Tech UI" />
 </p>
 
 [Explorar Características](#-características-principales) · [Modo Anime (`/game`)](#-cyberquest-2026--modo-videojuego--anime-game) · [Escenarios & ML](#-los-5-escenarios-2026-y-técnicas-ml-asociadas) · [Probar en Local](#-probar-en-local) · [Desplegar en Vercel](#-subir-a-github-y-desplegar-en-vercel-0mes)
 
 </div>
+
+---
+
+## ✨ Rediseño Total en Modo Anime / Manga-Tech
+
+Toda la aplicación —tanto el **Cuartel General Forense (`/`)** como el **Modo Historia (`/game`)**— comparte una identidad visual anime cel-shaded pensada para estudiantes desde 12 años, familias, colegios y equipos SOC:
+
+- **Estética Manga-Tech:** fondo cibernético con trama *halftone*, bordes definidos, sombras offset de color (`.anime-panel`, `.anime-panel-cyan`, `.anime-panel-violet`, `.anime-panel-amber`) y botones presionables (`.anime-btn`).
+- **Hero Banner del Cuartel General:** **Kira** y **Byte-Cat** reciben al usuario con el caso activo, pistas rápidas y acceso directo al modo historia (`/game`) y al duelo forense.
+- **Paneles con personalidad propia:**
+  - **Capítulo Visual (`AttackStoryMap`):** storyboard estilo cómic en 4 pasos con avatares de **Phantom-X** (*¿Por qué falló?*) y **Kira** (*¿Cómo nos protegemos?*).
+  - **Academia IA de Byte-Cat (`MlPlaybookCard`):** guía visual de técnicas estadísticas y de Machine Learning por ataque para hallar el *Paciente Cero*.
+  - **Escáner Temporal Anime (`TimelineView`):** línea de tiempo multipista con 4 carriles amigables (`🔑 Llaves`, `💻 Programas`, `🤖 Robots IA`, `🌐 Internet`), haz *scrubber* brillante y gráfico SVG de cadencia `Δt`.
+  - **Caja de Herramientas de Detective (`InvestigationPanel`):** los 5 motores forenses intactos (Retro-IOC, Pivote `t0`, Cadencia IA, Sigma/TTP e Integridad SHA-256).
+  - **Lupa de Kira (`InspectorPanel`):** explicación sencilla + JSON OCSF copiable.
+  - **Bitácora de Pistas Capturadas (`EventTable`):** tabla interactiva con chips coloridos.
+  - **¡Duelo Forense: Kira vs Phantom-X! (`HypothesisModal`):** modal de veredicto con ambos retratos enfrentados, puntuación, *Breakout Time* y *Dwell Time*.
 
 ---
 
@@ -85,10 +103,10 @@ Además del dashboard profesional DFIR, **RetroForensics 2026** incluye **CyberQ
 
 ### 🎨 Personajes y Arte Anime
 
-| Kira (Detective Cyber) | Phantom-X (Rival Hacker) | Escudo de Victoria |
-| :---: | :---: | :---: |
-| <img src="./public/game/hero-detective.jpg" alt="Kira — Detective Cyber" width="220" /> | <img src="./public/game/boss-phantom.jpg" alt="Phantom-X — Rival Hacker" width="220" /> | <img src="./public/game/victory-shield.jpg" alt="Escudo de Victoria CyberQuest" width="280" /> |
-| Protagonista y guía forense | Antagonista estilo shonen | Recompensa al graduarse |
+| Kira (Detective Cyber) | Byte-Cat (Mascota IA) | Phantom-X (Rival Hacker) | Escudo de Victoria |
+| :---: | :---: | :---: | :---: |
+| <img src="./public/game/hero-detective.jpg" alt="Kira — Detective Cyber" width="180" /> | <img src="./public/game/lab-byte-cat.jpg" alt="Byte-Cat — Mascota IA" width="180" /> | <img src="./public/game/boss-phantom.jpg" alt="Phantom-X — Rival Hacker" width="180" /> | <img src="./public/game/victory-shield.jpg" alt="Escudo de Victoria CyberQuest" width="220" /> |
+| Protagonista y guía forense | Guía de la Academia IA & ML | Antagonista estilo shonen | Recompensa al graduarse |
 
 ---
 
@@ -114,20 +132,21 @@ retrospectiva/
 │   ├── api/scenarios/route.ts    # Edge API Route (catálogo de escenarios y reglas Sigma)
 │   ├── game/
 │   │   └── page.tsx              # Ruta del Modo Videojuego / Anime (/game)
-│   ├── globals.css
+│   ├── globals.css               # Sistema visual Anime / Manga-Tech (.anime-panel, .anime-btn)
 │   ├── layout.tsx
-│   └── page.tsx                  # Dashboard interactivo single-page
+│   └── page.tsx                  # Cuartel General Forense con Hero Banner Anime
 ├── components/
 │   ├── game/
 │   │   ├── CyberGameApp.tsx      # HUD, Mapa de Episodios, Novela Visual, Misiones y Diploma
 │   │   └── PitchBanner.tsx       # Propuesta EduTech (Colegios, Familias y Empresas)
-│   ├── EventTable.tsx            # Flujo de eventos preservados con Δt y hash
-│   ├── HypothesisModal.tsx       # Evaluación de Paciente Cero y Vector Inicial
-│   ├── InspectorPanel.tsx        # Detalle OCSF + Modo Educativo DFIR
-│   ├── InvestigationPanel.tsx    # Los 5 motores de búsqueda retrospectiva
-│   ├── MlPlaybookCard.tsx        # Guía desplegable de ML y estadística por ataque
-│   ├── TimelineView.tsx          # Línea de tiempo multipista + scrubber + cadencia SVG
-│   └── TopBar.tsx                # Controles de stream, .jsonl, integridad SHA-256 y enlace /game
+│   ├── AttackStoryMap.tsx        # Capítulo Visual estilo cómic (Kira & Phantom-X)
+│   ├── EventTable.tsx            # Bitácora de Pistas Capturadas con Δt y hash
+│   ├── HypothesisModal.tsx       # ¡Duelo Forense: Kira vs Phantom-X!
+│   ├── InspectorPanel.tsx        # Lupa de Kira · Detalle OCSF + explicación fácil
+│   ├── InvestigationPanel.tsx    # Caja de Herramientas de Detective (5 motores)
+│   ├── MlPlaybookCard.tsx        # Academia IA de Byte-Cat (ML y estadística por ataque)
+│   ├── TimelineView.tsx          # Escáner Temporal Anime + scrubber + cadencia SVG
+│   └── TopBar.tsx                # Cabecera Cyber-Anime, .jsonl, SHA-256 y enlace /game
 ├── lib/
 │   ├── crypto.ts                 # Cadena SHA-256 (Web Crypto API) y export/import .jsonl
 │   ├── forensics.ts              # Lógica de los 5 motores forenses y evaluación
@@ -138,8 +157,10 @@ retrospectiva/
 │   ├── game/
 │   │   ├── boss-phantom.jpg      # Retrato anime de Phantom-X
 │   │   ├── hero-detective.jpg    # Retrato anime de Kira
+│   │   ├── hq-banner.jpg         # Hero Banner panorámico del Cuartel General Forense
+│   │   ├── lab-byte-cat.jpg      # Avatar mascota de Byte-Cat (Academia IA)
 │   │   └── victory-shield.jpg    # Banner anime de victoria / diploma
-│   └── retroforensics-banner.jpg # Banner futurista del repositorio
+│   └── retroforensics-banner.jpg # Banner futurista alternativo del proyecto
 ├── next.config.mjs
 ├── package.json
 ├── tailwind.config.ts
